@@ -1,0 +1,385 @@
+# Pau Fit - Belieber Edition 💜 (Código para Spck)
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    
+    <!-- Configuración para App de Pantalla de Inicio (Android/Chrome) -->
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#4c1d95">
+    <link rel="manifest" href="data:application/manifest+json,{%22name%22:%22Pau%20Fit%22,%22short_name%22:%22PauFit%22,%22start_url%22:%22.%22,%22display%22:%22standalone%22,%22background_color%22:%22#4c1d95%22,%22theme_color%22:%22#4c1d95%22}">
+    
+    <title>Pau Fit x Justin Bieber</title>
+    
+    <style>
+        :root {
+            --jb-purple: #7c3aed;
+            --jb-dark: #2e1065;
+            --drew-yellow: #fde047;
+            --bg: #faf5ff;
+
+            --text: #1e1b4b;
+            --card: #ffffff;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 16px;
+            padding-bottom: 80px;
+        }
+
+        .container {
+
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .banner {
+            background: linear-gradient(135deg, var(--jb-dark), var(--jb-purple));
+            border-radius: 24px;
+            padding: 24px;
+            color: white;
+            margin-bottom: 24px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(124, 58, 237, 0.4);
+        }
+
+        .drew-logo {
+            position: absolute;
+            right: -10px;
+            top: -10px;
+
+            width: 100px;
+            height: 100px;
+            opacity: 0.2;
+            transform: rotate(15deg);
+        }
+
+        .banner h1 {
+            margin: 0;
+            font-size: 26px;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .banner p {
+            margin: 6px 0 20px;
+            font-size: 11px;
+            font-weight: 500;
+
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--drew-yellow);
+        }
+
+        .progress-box {
+            background: rgba(0,0,0,0.3);
+            backdrop-filter: blur(5px);
+            border-radius: 16px;
+            padding: 16px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            font-size: 11px;
+            font-weight: 800;
+
+        }
+
+        .progress-bar {
+            height: 10px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--drew-yellow), #fbbf24);
+            width: 0%;
+            transition: width 0.6s ease;
+        }
+
+        .week-container { margin-bottom: 14px; }
+
+        .week-btn {
+
+            width: 100%;
+            background: var(--card);
+            border: none;
+            padding: 18px;
+            border-radius: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            cursor: pointer;
+            font-weight: 700;
+            color: var(--text);
+            border-bottom: 3px solid #e9d5ff;
+        }
+
+        .week-content { display: none; padding: 12px 0; }
+        .week-content.active { display: block; }
+
+        .day-card {
+
+            background: var(--card);
+            border-radius: 16px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 10px;
+            border: 1px solid #f3e8ff;
+            transition: 0.3s;
+        }
+
+        .day-card.completed {
+            background: #faf5ff;
+            border-color: var(--jb-purple);
+        }
+
+        .day-icon {
+            width: 44px;
+            height: 44px;
+
+            background: #f5f3ff;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .day-info { flex-grow: 1; }
+        .day-name { font-size: 10px; font-weight: 900; color: var(--jb-purple); text-transform: uppercase; }
+        .workout-name { font-size: 15px; font-weight: 600; color: var(--text); }
+
+        .checkbox-label {
+            position: relative;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: block;
+        }
+
+
+        .checkbox-label input {
+            position: absolute;
+            opacity: 0;
+            cursor: pointer;
+            height: 0; width: 0;
+        }
+
+        .checkmark {
+            position: absolute;
+            top: 0; left: 0;
+            height: 36px; width: 36px;
+            background-color: #f3e8ff;
+            border-radius: 50%;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+
+        .checkbox-label input:checked ~ .checkmark {
+            background-color: var(--drew-yellow);
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.6);
+        }
+
+        .checkmark:after {
+            content: "drew";
+            font-size: 9px;
+            font-weight: 900;
+            color: black;
+            display: none;
+        }
+
+        .checkbox-label input:checked ~ .checkmark:after {
+            display: block;
+        }
+
+        .reset-btn {
+            background: none;
+
+            border: none;
+            color: #7c3aed;
+            font-size: 11px;
+            text-decoration: underline;
+            width: 100%;
+            margin-top: 20px;
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .mobile-upload-guide {
+            margin-top: 30px;
+            background: #fdf2f8;
+            border-radius: 20px;
+            padding: 20px;
+            border: 2px dashed #db2777;
+            text-align: left;
+        }
+        .guide-title { font-weight: 900; color: #db2777; margin-bottom: 10px; font-size: 14px; }
+
+        .guide-step { font-size: 12px; margin-bottom: 8px; color: #831843; }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="banner">
+            <svg class="drew-logo" viewBox="0 0 100 100">
+                <circle cx="50" cy="50" r="45" fill="currentColor"/>
+                <ellipse cx="35" cy="40" rx="4" ry="8" fill="black"/>
+                <ellipse cx="65" cy="40" rx="4" ry="8" fill="black"/>
+                <path d="M30 65 Q50 80 70 65" stroke="black" stroke-width="4" fill="none" stroke-linecap="round"/>
+            </svg>
+
+            <h1>Pau Fit x JB 💜</h1>
+            <p>12 WEEKS • PURPOSE TOUR TRACKER</p>
+            
+            <div class="progress-box">
+
+                <div class="progress-info">
+                    <span>BELIEVE STATUS</span>
+                    <span id="percent-text">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div id="bar-fill" class="progress-fill"></div>
+                </div>
+                <div style="font-size: 10px; margin-top: 8px; opacity: 0.8;" id="stats-text">
+                    Llevas 0 de 84 días completados. ¡Never say never!
+                </div>
+            </div>
+        </div>
+
+        <div id="weeks-list"></div>
+
+        <div class="mobile-upload-guide">
+            <div class="guide-title">🚀 Últimos pasos para tu pantalla:</div>
+            <div class="guide-step">1. Una vez pegado en Spck, ve a <b>tiiny.host</b> en Chrome.</div>
+            <div class="guide-step">2. Dale a <b>"Upload file"</b> y busca este archivo index.html.</div>
+
+            <div class="guide-step">3. Ponle un nombre a tu link y dale a <b>"Launch"</b>.</div>
+            <div class="guide-step">4. Abre ese link, dale a los <b>tres puntos (⋮)</b> y elige <b>"Instalar aplicación"</b>.</div>
+        </div>
+
+        <button class="reset-btn" onclick="resetProgress()">Reiniciar Progreso Belieber</button>
+    </div>
+
+    <script>
+        const schedule = [
+            { day: "Lunes", work: "Glúteo + Hip Dips", icon: "🍑" },
+            { day: "Martes", work: "Cintura + Cardio", icon: "⏳" },
+            { day: "Miércoles", work: "Pierna + Glúteo", icon: "🍗" },
+            { day: "Jueves", work: "Descanso Activo", icon: "🚶" },
+            { day: "Viernes", work: "Hip Dips + Cintura", icon: "🔥" },
+            { day: "Sábado", work: "Glúteo + Pierna", icon: "💪" },
+            { day: "Domingo", work: "Descanso Total", icon: "🌊" }
+        ];
+
+        const storageKey = 'pauFit_JB_Final_V5';
+
+        let userProgress = JSON.parse(localStorage.getItem(storageKey)) || {};
+
+        function render() {
+            const list = document.getElementById('weeks-list');
+            list.innerHTML = '';
+
+            for (let w = 1; w <= 12; w++) {
+                const weekCont = document.createElement('div');
+                weekCont.className = 'week-container';
+                
+                let completedCount = 0;
+                for(let d=0; d<7; d++) if(userProgress[`w${w}d${d}`]) completedCount++;
+                
+                weekCont.innerHTML = `
+                    <button class="week-btn" onclick="toggleWeek(${w})">
+                        <span>Semana ${w}</span>
+                        <span style="font-size: 12px;">${completedCount}/7 ✨</span>
+                    </button>
+                    <div id="week-content-${w}" class="week-content ${w === 1 ? 'active' : ''}">
+
+                        ${schedule.map((s, d) => {
+                            const id = `w${w}d${d}`;
+                            const isDone = userProgress[id] ? 'completed' : '';
+                            return `
+                                <div class="day-card ${isDone}" id="card-${id}">
+                                    <div class="day-icon">${s.icon}</div>
+                                    <div class="day-info">
+                                        <div class="day-name">${s.day}</div>
+                                        <div class="workout-name">${s.work}</div>
+                                    </div>
+                                    <label class="checkbox-label">
+                                        <input type="checkbox" ${userProgress[id] ? 'checked' : ''} onchange="toggleDay('${id}')">
+                                        <span class="checkmark"></span>
+                                    </label>
+                                </div>
+                            `;
+                        }).join('')}
+                    </div>
+                `;
+
+                list.appendChild(weekCont);
+            }
+            updateStats();
+        }
+
+        function toggleWeek(w) {
+            const el = document.getElementById(`week-content-${w}`);
+            el.style.display = (el.style.display === 'block') ? 'none' : 'block';
+        }
+
+        function toggleDay(id) {
+            userProgress[id] = !userProgress[id];
+            if (!userProgress[id]) delete userProgress[id];
+            localStorage.setItem(storageKey, JSON.stringify(userProgress));
+            render();
+        }
+
+        function updateStats() {
+            const total = 84;
+
+            const done = Object.keys(userProgress).length;
+            const percent = Math.round((done / total) * 100);
+            document.getElementById('bar-fill').style.width = percent + '%';
+            document.getElementById('percent-text').textContent = percent + '%';
+            document.getElementById('stats-text').textContent = `Llevas ${done} de ${total} días completados.`;
+        }
+
+        function resetProgress() {
+            if (confirm("¿Reiniciar tu progreso?")) {
+                userProgress = {};
+                localStorage.removeItem(storageKey);
+                render();
+            }
+        }
+
+        window.onload = render;
+    </script>
+</body>
+</html>
+
+
+
